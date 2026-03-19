@@ -1,0 +1,12 @@
+{% comment %} Site header with logo left, nav links right {% endcomment %}
+<header class="d-flex align-items-center justify-content-between pb-3 mb-5 border-bottom">
+  <a href="{{ '/' | relative_url }}" class="d-flex align-items-center text-body-emphasis text-decoration-none">
+    <i class="bi {{ site.data.site.icons.site }} me-2"></i><span class="fs-4">{{ site.title }}</span>
+  </a>
+  <nav>
+    <ul class="nav">
+      <li class="nav-item"><a href="{{ '/guides/' | relative_url }}" class="nav-link link-body-emphasis">Field Guides</a></li>
+      <li class="nav-item"><a href="{{ '/pathways/' | relative_url }}" class="nav-link link-body-emphasis">Pathways</a></li>
+    </ul>
+  </nav>
+</header>

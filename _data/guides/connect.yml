@@ -1,0 +1,35 @@
+title: "Connect"
+subtitle: "Connect is Our Redeemer's path of Christian formation, rooted in the ancient practice of the catechumenate. Through regular worship, doctrinal instruction, and spiritual disciplines, participants are shaped into disciples who know the faith and are transformed by it. This guide covers the full journey — from orientation through confirmation — along with eligibility, scheduling, sponsorship, and how to enroll."
+slug: "connect"
+cover_icon: "bi-signpost-2-fill"
+
+sections:
+  - title: "Explore the Pathway"
+    chapters:
+      - slug: "the-pathway"
+        title: "The Pathway"
+      - slug: "milestones"
+        title: "Milestones"
+
+  - title: "Start the Pathway"
+    chapters:
+      - slug: "eligibility"
+        title: "Eligibility"
+      - slug: "schedule"
+        title: "Schedule"
+      - slug: "enrollment-toolkit"
+        title: "Enrollment Toolkit"
+
+  - title: "Support the Pathway"
+    chapters:
+      - slug: "sponsorship"
+        title: "Sponsorship"
+      - slug: "childcare"
+        title: "Childcare"
+
+  - title: "Understand the Pathway"
+    chapters:
+      - slug: "rollout-resources"
+        title: "Rollout Resources"
+      - slug: "common-questions"
+        title: "Common Questions"

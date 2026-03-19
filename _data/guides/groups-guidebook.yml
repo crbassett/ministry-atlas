@@ -1,0 +1,41 @@
+title: "Groups"
+subtitle: "Groups are where friendships at Our Redeemer are made and strengthened. This guide walks you through the three types of groups — study, service, and social — and explains how to join one or start your own. Whether you're new to the church or have been here for years, groups are a tangible way to live in community and put our mission into practice."
+slug: "groups-guidebook"
+cover_icon: "bi-people-fill"
+
+sections:
+  - title: "Welcome to Groups"
+    chapters:
+      - slug: "what-are-groups"
+        title: "What Are Groups?"
+
+  - title: "Three Types of Groups"
+    chapters:
+      - slug: "study-groups"
+        title: "Study Groups"
+      - slug: "service-groups"
+        title: "Service Groups"
+      - slug: "social-groups"
+        title: "Social Groups"
+
+  - title: "Planning a Group"
+    chapters:
+      - slug: "how-to-plan-a-group"
+        title: "How to Plan a Group"
+      - slug: "common-questions"
+        title: "Common Questions"
+
+  - title: "How Sessions Work"
+    chapters:
+      - slug: "the-session-cycle"
+        title: "The Session Cycle"
+
+  - title: "Getting Involved"
+    chapters:
+      - slug: "next-steps"
+        title: "Next Steps"
+
+  - title: "Appendix"
+    chapters:
+      - slug: "acknowledgements"
+        title: "Acknowledgements"

@@ -1,0 +1,56 @@
+---
+layout: default
+---
+
+{% comment %}
+  Pathway landing page layout.
+  A pathway is a curated sequence of chapters from across field guides.
+  Expects page.pathway to be set in the page's front matter,
+  matching a key in _data/pathways/.
+{% endcomment %}
+
+{% assign pathway_data = site.data.pathways[page.pathway] %}
+
+<div class="container-md py-4 py-md-5">
+  {% include site-header.html %}
+  <main>
+    <p class="text-body-secondary mb-1"><i class="bi bi-signpost-split me-1"></i> Pathway</p>
+    <h1 class="text-body-emphasis">{{ pathway_data.title }}</h1>
+    {% if pathway_data.subtitle %}
+      <p class="fs-5">{{ pathway_data.subtitle }}</p>
+    {% endif %}
+
+    <hr class="col-3 col-md-2 mb-5">
+
+    {% comment %} Render the ordered list of steps {% endcomment %}
+    <ol class="list-unstyled">
+      {% for step in pathway_data.steps %}
+        {% assign step_url = '/guides/' | append: step.guide | append: '/' | append: step.chapter_slug | append: '/' %}
+        {% comment %} Look up the chapter title from the guide's data file {% endcomment %}
+        {% assign guide_data = site.data.guides[step.guide] %}
+        {% assign step_title = step.label %}
+        {% unless step_title %}
+          {% for section in guide_data.sections %}
+            {% for chapter in section.chapters %}
+              {% if chapter.slug == step.chapter_slug %}
+                {% assign step_title = chapter.title %}
+              {% endif %}
+            {% endfor %}
+          {% endfor %}
+        {% endunless %}
+        <li class="mb-3 d-flex align-items-baseline">
+          <span class="badge text-bg-light me-2">{{ forloop.index }}</span>
+          <div>
+            <a href="{{ step_url | relative_url }}" class="text-decoration-none fs-5">
+              {{ step_title }}
+            </a>
+            {% if step.label and step.label != step_title %}
+              <br><small class="text-body-secondary">{{ step.label }}</small>
+            {% endif %}
+            <br><small class="text-body-secondary">{{ guide_data.title }}</small>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </main>
+</div>

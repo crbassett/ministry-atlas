@@ -1,0 +1,17 @@
+title: "Ministry Atlas"
+description: "Field guides and pathways for ministry at Our Redeemer"
+baseurl: ""
+url: ""
+theme: null
+
+collections:
+  guides:
+    output: true
+    permalink: /guides/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: "guides"
+    values:
+      layout: "chapter"

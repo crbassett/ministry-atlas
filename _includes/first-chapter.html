@@ -1,0 +1,23 @@
+{% comment %}
+  Finds the first chapter with an existing markdown file for a guide.
+  Parameters:
+    include.guide — the guide slug (matches key in _data/guides/)
+  Sets:
+    first_chapter — the chapter hash (with .slug, .title) or nil if none found
+{% endcomment %}
+
+{% assign first_chapter = nil %}
+{% assign _fc_guide_data = site.data.guides[include.guide] %}
+{% for _fc_section in _fc_guide_data.sections %}
+  {% for _fc_chapter in _fc_section.chapters %}
+    {% if first_chapter == nil %}
+      {% assign _fc_url = '/guides/' | append: include.guide | append: '/' | append: _fc_chapter.slug | append: '/' %}
+      {% for doc in site.guides %}
+        {% if doc.url == _fc_url %}
+          {% assign first_chapter = _fc_chapter %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}

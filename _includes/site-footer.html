@@ -1,0 +1,66 @@
+{% comment %}
+  Site-wide footer based on Bootstrap's fourth footer example.
+  Multi-column layout: logo + copyright, spacer, Field Guides nav, Pathways nav, About nav.
+{% endcomment %}
+
+<div class="container-lg">
+  <footer class="row row-cols-1 row-cols-sm-2 row-cols-md-5 py-5 my-5 border-top">
+    <div class="col mb-3">
+      <a href="{{ '/' | relative_url }}" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none">
+        <i class="bi {{ site.data.site.icons.site }} me-2 fs-4"></i>
+        <span class="fw-semibold">{{ site.title }}</span>
+      </a>
+      <p class="text-body-secondary">&copy; {{ 'now' | date: '%Y' }} {{ site.data.site.organization }}</p>
+    </div>
+
+    <div class="col mb-3">
+      {% comment %} Spacer column {% endcomment %}
+    </div>
+
+    <div class="col mb-3">
+      <h5>Field Guides</h5>
+      <ul class="nav flex-column">
+        {% for guide_entry in site.data.guides %}
+          {% assign guide_data = guide_entry[1] %}
+          <li class="nav-item mb-2">
+            <a href="{{ '/guides/' | append: guide_data.slug | append: '/' | relative_url }}" class="nav-link p-0 text-body-secondary">
+              {{ guide_data.title }}
+            </a>
+          </li>
+        {% endfor %}
+        <li class="nav-item mb-2">
+          <a href="{{ '/guides/' | relative_url }}" class="nav-link p-0 text-body-secondary">Browse all</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col mb-3">
+      <h5>Pathways</h5>
+      <ul class="nav flex-column">
+        {% if site.data.pathways %}
+          {% for pathway_entry in site.data.pathways %}
+            {% assign pathway_data = pathway_entry[1] %}
+            <li class="nav-item mb-2">
+              <a href="{{ '/pathways/' | append: pathway_data.slug | append: '/' | relative_url }}" class="nav-link p-0 text-body-secondary">
+                {{ pathway_data.title }}
+              </a>
+            </li>
+          {% endfor %}
+        {% else %}
+          <li class="nav-item mb-2">
+            <span class="nav-link p-0 text-body-secondary">Coming soon</span>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div class="col mb-3">
+      <h5>About</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2"><a href="{{ site.data.site.links.church_center.url }}" class="nav-link p-0 text-body-secondary">{{ site.data.site.links.church_center.label }}</a></li>
+        <li class="nav-item mb-2"><a href="{{ site.data.site.links.website.url }}" class="nav-link p-0 text-body-secondary">{{ site.data.site.links.website.label }}</a></li>
+        <li class="nav-item mb-2"><a href="{{ '/colophon/' | relative_url }}" class="nav-link p-0 text-body-secondary">Colophon</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,67 @@
+{% comment %}
+  Table of contents for a guide.
+  Parameters:
+    include.guide   — the guide slug (matches key in _data/guides/)
+    include.current — (optional) chapter slug of the current chapter to highlight
+
+  Only chapters with existing markdown files are shown.
+  Chapter numbers are auto-calculated from position in the list.
+  Sections with no existing chapters are hidden entirely.
+{% endcomment %}
+
+{% assign guide_data = site.data.guides[include.guide] %}
+
+<nav aria-label="Table of contents">
+  {% assign chapter_num = 0 %}
+  {% for section in guide_data.sections %}
+
+    {% comment %} First pass: check if any chapter in this section has a file {% endcomment %}
+    {% assign section_has_chapters = false %}
+    {% for chapter in section.chapters %}
+      {% assign chapter_url = '/guides/' | append: include.guide | append: '/' | append: chapter.slug | append: '/' %}
+      {% for doc in site.guides %}
+        {% if doc.url == chapter_url %}
+          {% assign section_has_chapters = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+      {% if section_has_chapters %}{% break %}{% endif %}
+    {% endfor %}
+
+    {% if section_has_chapters %}
+      <h6 class="text-uppercase text-body-emphasis mt-4 mb-2">{{ section.title }}</h6>
+      <ul class="list-unstyled mb-3">
+        {% for chapter in section.chapters %}
+          {% assign chapter_url = '/guides/' | append: include.guide | append: '/' | append: chapter.slug | append: '/' %}
+          {% assign chapter_exists = false %}
+          {% for doc in site.guides %}
+            {% if doc.url == chapter_url %}
+              {% assign chapter_exists = true %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+
+          {% if chapter_exists %}
+            {% assign chapter_num = chapter_num | plus: 1 %}
+            {% if include.current == chapter.slug %}
+              <li class="mb-1 d-flex align-items-center fw-bold">
+                <span class="badge text-bg-light me-2 flex-shrink-0">{{ chapter_num }}</span>
+                <a href="{{ chapter_url | relative_url }}" class="text-decoration-none text-truncate">
+                  {{ chapter.title }}
+                </a>
+              </li>
+            {% else %}
+              <li class="mb-1 d-flex align-items-center">
+                <span class="badge text-bg-light me-2 flex-shrink-0">{{ chapter_num }}</span>
+                <a href="{{ chapter_url | relative_url }}" class="text-decoration-none text-truncate">
+                  {{ chapter.title }}
+                </a>
+              </li>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+  {% endfor %}
+</nav>

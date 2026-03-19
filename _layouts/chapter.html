@@ -1,0 +1,101 @@
+---
+layout: default
+---
+
+{% comment %}
+  Chapter page layout.
+  Uses the same centered column as other pages with a sidebar TOC.
+  Starter template typography classes for headings.
+{% endcomment %}
+
+{% assign guide_data = site.data.guides[page.guide] %}
+
+{% comment %} Extract the slug from the page URL {% endcomment %}
+{% assign url_parts = page.url | split: "/" %}
+{% assign current_slug = url_parts | last %}
+
+{% comment %}
+  Find the current chapter's metadata, auto-calculate its number,
+  and find the next existing chapter.
+{% endcomment %}
+{% assign current_chapter = nil %}
+{% assign current_chapter_num = 0 %}
+{% assign next_chapter = nil %}
+{% assign found = false %}
+{% assign chapter_num = 0 %}
+
+{% for section in guide_data.sections %}
+  {% for chapter in section.chapters %}
+    {% assign chapter_url = '/guides/' | append: page.guide | append: '/' | append: chapter.slug | append: '/' %}
+    {% assign chapter_exists = false %}
+    {% for doc in site.guides %}
+      {% if doc.url == chapter_url %}
+        {% assign chapter_exists = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    {% if chapter_exists %}
+      {% assign chapter_num = chapter_num | plus: 1 %}
+
+      {% if found == true and next_chapter == nil %}
+        {% assign next_chapter = chapter %}
+      {% endif %}
+
+      {% if chapter.slug == current_slug %}
+        {% assign current_chapter = chapter %}
+        {% assign current_chapter_num = chapter_num %}
+        {% assign current_section = section %}
+        {% assign found = true %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+<div class="container-lg py-4 py-md-5">
+  {% include site-header.html %}
+
+  {% comment %} Offcanvas toggle button: only visible below xl {% endcomment %}
+  <div class="d-xl-none mb-3">
+    <button class="btn btn-dark rounded-pill" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas">
+      <i class="bi bi-list"></i> Contents
+    </button>
+  </div>
+
+  <div class="row g-5">
+
+    <!-- Main content column -->
+    <div class="col-xl-8">
+
+      {% include breadcrumb.html guide=page.guide guide_title=guide_data.title chapter_num=current_chapter_num %}
+
+      {% if current_chapter %}
+        <h1 class="text-body-emphasis mb-3">{{ current_chapter.title }}</h1>
+      {% else %}
+        <h1 class="text-body-emphasis mb-3">{{ page.title | default: "Chapter" }}</h1>
+      {% endif %}
+
+      {{ content }}
+
+      {% include chapter-nav.html %}
+    </div>
+
+    {% comment %}
+      Responsive offcanvas sidebar TOC:
+      - Below xl: hidden, opens as offcanvas panel from the end (right)
+      - At xl+: renders inline as a regular sidebar column
+    {% endcomment %}
+    <div class="col-xl-4">
+      <div class="offcanvas-xl offcanvas-end" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="tocOffcanvasLabel">{{ guide_data.title }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body pt-xl-4 sticky-xl-top">
+          {% include guide-toc.html guide=page.guide current=current_slug %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

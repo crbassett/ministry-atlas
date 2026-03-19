@@ -1,0 +1,62 @@
+---
+layout: default
+---
+
+{% comment %}
+  Guide landing page layout.
+  Expects page.guide to be set in the page's front matter.
+  Uses narrow centered column matching Bootstrap starter template.
+  Supports an optional cover image (golden ratio placeholder if no image).
+{% endcomment %}
+
+{% assign guide_data = site.data.guides[page.guide] %}
+
+{% include first-chapter.html guide=page.guide %}
+
+<div class="container-md py-4 py-md-5">
+  {% include site-header.html %}
+  <main>
+    {% comment %} Hero section with optional cover image {% endcomment %}
+    <div class="row g-4 align-items-start mb-4">
+      {% comment %} Text column: narrower when cover placeholder is shown {% endcomment %}
+      <div class="{% if guide_data.cover %}col-md-7{% elsif guide_data.cover_icon %}col-md-8{% endif %}">
+        <h1 class="text-body-emphasis">{{ guide_data.title }}</h1>
+        {% if guide_data.subtitle %}
+          <p class="fs-5">{{ guide_data.subtitle }}</p>
+        {% endif %}
+        {% if first_chapter %}
+          <div class="mb-3">
+            <a href="{{ '/guides/' | append: page.guide | append: '/' | append: first_chapter.slug | append: '/' | relative_url }}" class="btn btn-primary btn-lg px-4">
+              Start reading <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        {% endif %}
+      </div>
+      {% comment %} Cover: real image if available, otherwise icon placeholder {% endcomment %}
+      {% if guide_data.cover %}
+        <div class="col-md-5">
+          <div class="position-relative overflow-hidden rounded">
+            <svg class="d-block w-100" viewBox="0 0 4 5" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <rect width="4" height="5" fill="transparent"/>
+            </svg>
+            <img src="{{ guide_data.cover | relative_url }}" alt="{{ guide_data.title }} cover" class="position-absolute top-0 start-0 w-100 h-100 rounded" style="object-fit: cover;">
+          </div>
+        </div>
+      {% elsif guide_data.cover_icon %}
+        <div class="col-md-4">
+          <div class="card bg-body-secondary border-0 rounded-3 text-center py-5" aria-hidden="true">
+            <div class="card-body">
+              <i class="bi {{ guide_data.cover_icon }} display-1 text-body-tertiary"></i>
+              <p class="text-body-tertiary mt-3 mb-0 fw-semibold">{{ guide_data.title }}</p>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <hr class="col-3 col-md-2 mb-5">
+
+    <!-- Table of contents -->
+    {% include guide-toc.html guide=page.guide %}
+  </main>
+</div>

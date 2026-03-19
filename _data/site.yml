@@ -1,0 +1,15 @@
+organization: "Our Redeemer Lutheran Church"
+location: "Madison, WI"
+
+links:
+  church_center:
+    url: "https://orl.churchcenter.com"
+    label: "Church Center"
+  website:
+    url: "https://orlmadison.org"
+    label: "Our Redeemer Website"
+
+icons:
+  site: "bi-map-fill"
+  field_guides: "bi-journal-bookmark-fill"
+  pathways: "bi-signpost-split"

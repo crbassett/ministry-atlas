@@ -1,0 +1,18 @@
+{% comment %}
+  Breadcrumb navigation for chapter pages.
+  Parameters:
+    include.guide       — guide slug
+    include.guide_title — display title for the guide
+    include.chapter_num — (optional) current chapter number
+{% endcomment %}
+
+<nav aria-label="breadcrumb" class="mt-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ '/' | relative_url }}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{{ '/guides/' | relative_url }}">Field Guides</a></li>
+    <li class="breadcrumb-item"><a href="{{ '/guides/' | append: include.guide | append: '/' | relative_url }}">{{ include.guide_title }}</a></li>
+    {% if include.chapter_num %}
+      <li class="breadcrumb-item active" aria-current="page">Chapter {{ include.chapter_num }}</li>
+    {% endif %}
+  </ol>
+</nav>

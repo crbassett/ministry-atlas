@@ -1,0 +1,64 @@
+{% comment %}
+  Previous / Next chapter navigation.
+  Parameters:
+    page.guide — set in the chapter's front matter
+  Only considers chapters that have existing markdown files.
+{% endcomment %}
+
+{% assign guide_data = site.data.guides[page.guide] %}
+{% assign url_parts = page.url | split: "/" %}
+{% assign current_slug = url_parts | last %}
+
+{% assign prev_chapter = nil %}
+{% assign next_chapter = nil %}
+{% assign found = false %}
+{% assign is_first_existing = true %}
+
+{% for section in guide_data.sections %}
+  {% for chapter in section.chapters %}
+    {% assign chapter_url = '/guides/' | append: page.guide | append: '/' | append: chapter.slug | append: '/' %}
+    {% assign chapter_exists = false %}
+    {% for doc in site.guides %}
+      {% if doc.url == chapter_url %}
+        {% assign chapter_exists = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+
+    {% if chapter_exists %}
+      {% if found and next_chapter == nil %}
+        {% assign next_chapter = chapter %}
+      {% endif %}
+
+      {% if chapter.slug == current_slug %}
+        {% assign found = true %}
+        {% if is_first_existing %}
+          {% assign prev_chapter = nil %}
+        {% endif %}
+      {% endif %}
+
+      {% unless found %}
+        {% assign prev_chapter = chapter %}
+      {% endunless %}
+
+      {% assign is_first_existing = false %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+<nav class="d-flex justify-content-between mt-5 pt-3 border-top" aria-label="Chapter navigation">
+  <div>
+    {% if prev_chapter %}
+      <a href="{{ '/guides/' | append: page.guide | append: '/' | append: prev_chapter.slug | append: '/' | relative_url }}" class="text-decoration-none">
+        <i class="bi bi-arrow-left"></i> {{ prev_chapter.title }}
+      </a>
+    {% endif %}
+  </div>
+  <div>
+    {% if next_chapter %}
+      <a href="{{ '/guides/' | append: page.guide | append: '/' | append: next_chapter.slug | append: '/' | relative_url }}" class="text-decoration-none">
+        {{ next_chapter.title }} <i class="bi bi-arrow-right"></i>
+      </a>
+    {% endif %}
+  </div>
+</nav>

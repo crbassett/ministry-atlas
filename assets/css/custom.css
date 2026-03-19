@@ -1,0 +1,95 @@
+/*
+ * ORLC Brand Colors — CSS custom property overrides for Bootstrap 5.3
+ *
+ * Blue (primary):    #002B55
+ * Light Blue:        #6391A5
+ * Gold (accent):     #E2A856
+ * Brown (muted):     #8B7A68
+ * Silver (light bg): #D7DAD9
+ */
+
+/* ---------- Light mode ---------- */
+[data-bs-theme="light"] {
+  /* Primary color: Blue */
+  --bs-primary: #002B55;
+  --bs-primary-rgb: 0, 43, 85;
+
+  /* Links: Light Blue */
+  --bs-link-color: #6391A5;
+  --bs-link-color-rgb: 99, 145, 165;
+  --bs-link-hover-color: #002B55;
+  --bs-link-hover-color-rgb: 0, 43, 85;
+
+  /* Body text: dark for readability */
+  --bs-body-color: #212529;
+  --bs-body-color-rgb: 33, 37, 41;
+
+  /* Headings: Blue */
+  --bs-heading-color: #002B55;
+
+  /* Borders: Silver */
+  --bs-border-color: #D7DAD9;
+}
+
+/* Buttons: primary uses Blue, fills white text */
+.btn-primary {
+  --bs-btn-bg: #002B55;
+  --bs-btn-border-color: #002B55;
+  --bs-btn-hover-bg: #001f3f;
+  --bs-btn-hover-border-color: #001f3f;
+  --bs-btn-active-bg: #001a36;
+  --bs-btn-active-border-color: #001a36;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #002B55;
+  --bs-btn-border-color: #002B55;
+  --bs-btn-hover-bg: #002B55;
+  --bs-btn-hover-border-color: #002B55;
+  --bs-btn-active-bg: #001f3f;
+  --bs-btn-active-border-color: #001f3f;
+}
+
+/* Badge: light variant uses Silver background */
+.badge.text-bg-light {
+  background-color: #D7DAD9 !important;
+  color: #002B55 !important;
+}
+
+/* Muted text: Brown instead of Bootstrap default gray */
+.text-body-secondary {
+  color: #8B7A68 !important;
+}
+
+
+/* ---------- Dark mode ---------- */
+[data-bs-theme="dark"] {
+  /* Links: Light Blue (good contrast on dark backgrounds) */
+  --bs-link-color: #6391A5;
+  --bs-link-color-rgb: 99, 145, 165;
+  --bs-link-hover-color: #8bb3c7;
+  --bs-link-hover-color-rgb: 139, 179, 199;
+
+  /* Headings: Gold for warmth on dark bg */
+  --bs-heading-color: #E2A856;
+
+  /* Borders: muted Brown */
+  --bs-border-color: #8B7A68;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+  --bs-btn-bg: #6391A5;
+  --bs-btn-border-color: #6391A5;
+  --bs-btn-hover-bg: #7aa6b8;
+  --bs-btn-hover-border-color: #7aa6b8;
+  --bs-btn-color: #002B55;
+}
+
+[data-bs-theme="dark"] .badge.text-bg-light {
+  background-color: #3a3a3a !important;
+  color: #D7DAD9 !important;
+}
+
+[data-bs-theme="dark"] .text-body-secondary {
+  color: #D7DAD9 !important;
+}
